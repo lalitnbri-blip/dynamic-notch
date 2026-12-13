@@ -203,7 +203,8 @@ public class NotchAccessibilityService extends AccessibilityService {
         WifiManager wifiManager = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
         if (wifiManager == null) return "No Wi-Fi";
         WifiInfo info = wifiManager.getConnectionInfo();
-        String ssid = (info != null && info.getSSID() != null) ? info.getSSID().replace(""", "") : "No Wi-Fi";
+        String ssid = (info != null && info.getSSID() != null) ? info.getSSID().replace("\"", "") : "No Wi-Fi";
+
         return ssid.equals("<unknown ssid>") ? "Enable GPS" : ssid;
     }
 
